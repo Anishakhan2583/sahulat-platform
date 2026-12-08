@@ -44,7 +44,12 @@ io.on('connection', (socket) => {
 
 app.set('io', io);
 
-app.use(cors());
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 app.use(express.json());
 
 // Ensure MongoDB connection in serverless environments (Vercel)
